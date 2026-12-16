@@ -11,8 +11,8 @@
       }
     },
     "error": {
-      "invalid_source": "Seleziona un sensore Agua IOT esistente.",
-      "duplicate_source": "Seleziona un sensore diverso."
+      "invalid_source": "Seleziona il sensore Alarm o Status di Agua IOT corrispondente al campo.",
+      "different_device": "Seleziona sensori appartenenti alla stessa stufa."
     },
     "abort": {
       "already_configured": "Il sensore allarme è già configurato."
