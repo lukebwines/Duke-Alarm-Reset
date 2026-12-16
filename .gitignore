@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.venv/
+config_entry-*.json
+*diagnostics*.json
+.env
