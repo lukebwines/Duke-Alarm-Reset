@@ -3,6 +3,7 @@ import voluptuous as vol
 from homeassistant import config_entries
 from homeassistant.helpers import entity_registry as er, selector
 from .const import DOMAIN, CONF_ALARM_SOURCE, CONF_STATUS_SOURCE
+from .model import valid_source
 
 
 class DukeConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
@@ -14,14 +15,24 @@ class DukeConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             registry = er.async_get(self.hass)
             alarm = user_input[CONF_ALARM_SOURCE]
             status = user_input.get(CONF_STATUS_SOURCE)
-            for key, source in ((CONF_ALARM_SOURCE, alarm), (CONF_STATUS_SOURCE, status)):
-                if not source and key == CONF_STATUS_SOURCE:
+            selected = {}
+            for key, source, kind in (
+                (CONF_ALARM_SOURCE, alarm, "alarm"),
+                (CONF_STATUS_SOURCE, status, "status"),
+            ):
+                if not source and kind == "status":
                     continue
                 entity = registry.async_get(source)
-                if entity is None or entity.platform != "aguaiot" or entity.domain != "sensor":
+                if entity is None or not valid_source(
+                    entity.platform, entity.domain, entity.unique_id, kind
+                ):
                     errors[key] = "invalid_source"
-            if status and status == alarm:
-                errors[CONF_STATUS_SOURCE] = "duplicate_source"
+                else:
+                    selected[kind] = entity
+            if "alarm" in selected and "status" in selected:
+                alarm_entry, status_entry = selected["alarm"], selected["status"]
+                if not alarm_entry.device_id or alarm_entry.device_id != status_entry.device_id:
+                    errors[CONF_STATUS_SOURCE] = "different_device"
             if not errors:
                 await self.async_set_unique_id(alarm)
                 self._abort_if_unique_id_configured()
