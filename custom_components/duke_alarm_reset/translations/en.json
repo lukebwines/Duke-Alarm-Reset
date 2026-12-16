@@ -11,8 +11,8 @@
       }
     },
     "error": {
-      "invalid_source": "Select an existing Agua IOT sensor.",
-      "duplicate_source": "Choose a different sensor."
+      "invalid_source": "Select the correct Agua IOT Alarm or Status sensor.",
+      "different_device": "Select sensors belonging to the same device."
     },
     "abort": {
       "already_configured": "This alarm sensor is already configured."
