@@ -24,6 +24,19 @@ class TestObservation(unittest.TestCase):
         self.assertIsNone(model.observed_value(""))
     def test_numeric_zero_not_inferred(self):
         self.assertEqual(model.observed_value("0"), "0")
+    def test_correct_alarm_source(self):
+        self.assertTrue(model.valid_source("aguaiot", "sensor", "fixture_alarms_get", "alarm"))
+    def test_correct_status_source(self):
+        self.assertTrue(model.valid_source("aguaiot", "sensor", "fixture_status_get", "status"))
+    def test_wrong_sensor_role(self):
+        self.assertFalse(model.valid_source("aguaiot", "sensor", "fixture_status_get", "alarm"))
+    def test_wrong_integration(self):
+        self.assertFalse(model.valid_source("template", "sensor", "fixture_alarms_get", "alarm"))
+    def test_temperature_rejected(self):
+        self.assertFalse(model.valid_source("aguaiot", "sensor", "fixture_temperature_get", "alarm"))
+    def test_missing_device_identity(self):
+        self.assertFalse(model.valid_source("aguaiot", "sensor", "_alarms_get", "alarm"))
+
     def test_manifest(self):
         manifest = json.loads((ROOT / "manifest.json").read_text())
         self.assertEqual(manifest["version"], "0.2.0")
