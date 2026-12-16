@@ -1,0 +1,21 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Duke diagnostics",
+        "description": "Choose existing Agua IOT sensors. This integration is read-only and cannot reset or start the stove.",
+        "data": {
+          "alarm_source": "Alarm sensor",
+          "status_source": "Stove status sensor (optional)"
+        }
+      }
+    },
+    "error": {
+      "invalid_source": "Select an existing Agua IOT sensor.",
+      "duplicate_source": "Choose a different sensor."
+    },
+    "abort": {
+      "already_configured": "This alarm sensor is already configured."
+    }
+  }
+}
