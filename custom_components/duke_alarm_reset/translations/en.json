@@ -1,0 +1,21 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Duke diagnostics",
+        "description": "Choose existing Agua IOT sensors. Read-only: no reset or startup commands.",
+        "data": {
+          "alarm_source": "Alarm sensor",
+          "status_source": "Stove status sensor (optional)"
+        }
+      }
+    },
+    "error": {
+      "invalid_source": "Select the correct Agua IOT Alarm or Status sensor.",
+      "different_device": "Select sensors belonging to the same device."
+    },
+    "abort": {
+      "already_configured": "This alarm sensor is already configured."
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Diagnostica Duke",
+        "description": "Seleziona i sensori esistenti di Agua IOT. L'integrazione è in sola lettura e non può resettare o avviare la stufa.",
+        "data": {
+          "alarm_source": "Sensore allarme",
+          "status_source": "Sensore stato stufa (facoltativo)"
+        }
+      }
+    },
+    "error": {
+      "invalid_source": "Seleziona il sensore Alarm o Status di Agua IOT corrispondente al campo.",
+      "different_device": "Seleziona sensori appartenenti alla stessa stufa."
+    },
+    "abort": {
+      "already_configured": "Il sensore allarme è già configurato."
+    }
+  }
+}
